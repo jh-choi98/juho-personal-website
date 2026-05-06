@@ -125,5 +125,5 @@ export const site: SiteConfig = {
   siteUrl: "https://juhochoi.me",
   siteRepoUrl: "https://github.com/jh-choi98/juho-personal-website",
   resumePdfPath: "/resume.pdf",
-  analytics: { cloudflareToken: null },
+  analytics: { cloudflareToken: "3dff599acf7d42efa52e0f09028b37df" },
 };

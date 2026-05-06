@@ -22,11 +22,27 @@ const categoryDisplay =
   site.categories[post.category]?.displayName ?? post.category;
 
 const canonical = `${site.siteUrl}/blog/${post.category}/${post.slug}`;
+const ogImage = `${site.siteUrl}/og/${post.category}/${post.slug}.png`;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: post.title,
+  description: post.summary,
+  datePublished: post.publishedAt.toISOString(),
+  dateModified: (post.updatedAt ?? post.publishedAt).toISOString(),
+  author: { "@type": "Person", name: site.name },
+  image: ogImage,
+  url: canonical,
+};
 ---
 <BaseLayout
   title={post.title}
   description={post.summary}
   canonical={canonical}
+  ogImage={ogImage}
+  ogType="article"
+  structuredData={structuredData}
 >
   <Header />
   <main class="max-w-3xl mx-auto px-6 py-8">

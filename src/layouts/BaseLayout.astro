@@ -1,14 +1,29 @@
 ---
 import '@fontsource/pretendard/latin.css';
 import '../styles/tokens.css';
+import { site } from '../config/site';
 
 interface Props {
   title: string;
   description: string;
   canonical?: string;
+  ogImage?: string;
+  ogType?: "website" | "article";
+  noindex?: boolean;
+  structuredData?: object | object[];
 }
 
-const { title, description } = Astro.props;
+const {
+  title,
+  description,
+  canonical,
+  ogImage,
+  ogType = "website",
+  noindex = false,
+  structuredData,
+} = Astro.props;
+
+const cfToken = site.analytics.cloudflareToken;
 ---
 <!doctype html>
 <html lang="en">
@@ -17,6 +32,63 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+
+    {canonical && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta property="og:site_name" content={site.name} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${site.name} RSS`}
+      href="/rss.xml"
+    />
+
+    {structuredData && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={JSON.stringify(structuredData)}
+      />
+    )}
+
+    {cfToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={`{"token": "${cfToken}"}`}
+      ></script>
+    )}
+
+    {cfToken && (
+      <script is:inline>
+        document.addEventListener("click", (e) => {
+          const target = (e.target instanceof Element)
+            ? e.target.closest("[data-event]")
+            : null;
+          if (!target) return;
+          const name = target.getAttribute("data-event");
+          if (!name) return;
+          const label = target.getAttribute("data-label");
+          const beacon = window.cfBeacon;
+          if (beacon && typeof beacon.event === "function") {
+            beacon.event(name, label ? { label } : undefined);
+          }
+        });
+      </script>
+    )}
+
     <slot name="head" />
   </head>
   <body>

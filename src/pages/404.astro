@@ -12,8 +12,7 @@ const recent = all
   .sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt))
   .slice(0, 3);
 ---
-<BaseLayout title="Not found" description="This page doesn't exist.">
-  <meta name="robots" content="noindex" slot="head" />
+<BaseLayout title="Not found" description="This page doesn't exist." noindex={true}>
   <Header />
   <main class="max-w-3xl mx-auto px-6 py-16">
     <h1 class="text-3xl font-bold tracking-tight text-fg">This page doesn't exist.</h1>

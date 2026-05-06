@@ -9,8 +9,35 @@ import RecentWriting from "../components/RecentWriting.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
 import { site } from "../config/site";
+
+const canonical = site.siteUrl;
+const ogImage = `${site.siteUrl}/og/home.png`;
+
+const sameAs = [
+  site.social.github,
+  site.social.linkedin,
+  site.social.twitter,
+].filter((v): v is string => Boolean(v));
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: site.siteUrl,
+  email: site.email,
+  jobTitle: "Software Engineer",
+  address: site.location,
+  sameAs,
+};
 ---
-<BaseLayout title={site.name} description={site.tagline}>
+<BaseLayout
+  title={site.name}
+  description={site.tagline}
+  canonical={canonical}
+  ogImage={ogImage}
+  ogType="website"
+  structuredData={structuredData}
+>
   <Header />
   <Hero />
   <ExperienceList />

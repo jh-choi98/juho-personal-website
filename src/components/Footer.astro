@@ -1,0 +1,28 @@
+---
+import { site } from "../config/site";
+
+const currentYear = new Date().getFullYear();
+---
+<footer class="max-w-3xl mx-auto px-6 py-8 mt-12 border-t border-fg/10 text-sm text-muted flex flex-wrap items-center gap-x-2 gap-y-1">
+  <span>© {currentYear} {site.name}</span>
+  <span>·</span>
+  <span>Built with Astro</span>
+  <span>·</span>
+  <a
+    href={site.siteRepoUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="hover:text-accent transition-colors"
+  >
+    Source
+  </a>
+  <span>·</span>
+  <a
+    href={site.resumePdfPath}
+    download
+    data-event="resume_download"
+    class="hover:text-accent transition-colors"
+  >
+    Resume
+  </a>
+</footer>

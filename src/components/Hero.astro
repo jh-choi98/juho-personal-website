@@ -1,0 +1,64 @@
+---
+import { site } from "../config/site";
+import SocialIcons from "./SocialIcons.astro";
+---
+<section class="max-w-3xl mx-auto px-6 pt-12 pb-16">
+  <h1 class="text-5xl font-bold tracking-tight text-fg">{site.name}</h1>
+  <p class="mt-6 text-xl text-fg leading-relaxed">{site.tagline}</p>
+  {site.taglineSecondary && (
+    <p class="mt-2 text-base text-muted leading-relaxed">{site.taglineSecondary}</p>
+  )}
+  <p class="mt-6 text-sm text-muted">{site.location} · {site.workStatus}</p>
+
+  <div class="mt-8 flex items-center gap-5 flex-wrap">
+    <a
+      href={site.resumePdfPath}
+      download
+      data-event="resume_download"
+      class="inline-flex items-center px-5 py-2.5 rounded-lg bg-accent text-bg font-medium hover:opacity-90 transition-opacity"
+    >
+      Resume
+    </a>
+    <div class="flex items-center gap-3 text-muted">
+      {site.social.github && (
+        <a
+          href={site.social.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-event="social_click"
+          data-label="github"
+          aria-label="GitHub"
+          class="hover:text-accent transition-colors"
+        >
+          <SocialIcons name="github" />
+        </a>
+      )}
+      {site.social.linkedin && (
+        <a
+          href={site.social.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-event="social_click"
+          data-label="linkedin"
+          aria-label="LinkedIn"
+          class="hover:text-accent transition-colors"
+        >
+          <SocialIcons name="linkedin" />
+        </a>
+      )}
+      {site.social.twitter && (
+        <a
+          href={site.social.twitter}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-event="social_click"
+          data-label="twitter"
+          aria-label="Twitter"
+          class="hover:text-accent transition-colors"
+        >
+          <SocialIcons name="twitter" />
+        </a>
+      )}
+    </div>
+  </div>
+</section>

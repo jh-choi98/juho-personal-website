@@ -1,0 +1,24 @@
+---
+import { site } from "../config/site";
+
+const items = site.education;
+---
+{items.length > 0 && (
+  <section class="max-w-3xl mx-auto px-6 py-12">
+    <h2 class="text-2xl font-semibold mb-6 text-fg">Education</h2>
+    <ul class="space-y-6">
+      {items.map((item) => (
+        <li>
+          <div class="flex flex-wrap items-baseline gap-x-2">
+            <span class="font-semibold text-fg">{item.school}</span>
+            <span class="text-fg">— {item.degree}</span>
+          </div>
+          <p class="text-sm text-muted mt-1">{item.period}</p>
+          {item.notes && (
+            <p class="mt-2 text-fg">{item.notes}</p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

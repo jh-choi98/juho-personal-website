@@ -1,0 +1,39 @@
+---
+import { site } from "../config/site";
+
+const items = site.experience;
+---
+{items.length > 0 && (
+  <section class="max-w-3xl mx-auto px-6 py-12">
+    <h2 class="text-2xl font-semibold mb-6 text-fg">Experience</h2>
+    <ul class="space-y-8">
+      {items.map((item) => (
+        <li>
+          <div class="flex flex-wrap items-baseline gap-x-2">
+            {item.companyUrl ? (
+              <a
+                href={item.companyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-semibold text-fg hover:text-accent transition-colors"
+              >
+                {item.company}
+              </a>
+            ) : (
+              <span class="font-semibold text-fg">{item.company}</span>
+            )}
+            <span class="text-fg">— {item.role}</span>
+          </div>
+          <p class="text-sm text-muted mt-1">{item.period}</p>
+          {item.impact.length > 0 && (
+            <ul class="mt-3 list-disc list-inside space-y-1 text-fg">
+              {item.impact.map((line) => (
+                <li>{line}</li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

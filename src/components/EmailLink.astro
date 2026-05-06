@@ -1,0 +1,29 @@
+---
+import { site } from "../config/site";
+
+const [local, domain] = site.email.split("@");
+---
+<span
+  data-email-local={local}
+  data-email-domain={domain}
+  data-event="email_click"
+  class="text-accent hover:underline"
+>
+  Loading email…
+</span>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-email-local]").forEach((el) => {
+    const local = el.dataset.emailLocal;
+    const domain = el.dataset.emailDomain;
+    if (!local || !domain) return;
+    const a = document.createElement("a");
+    a.href = `mailto:${local}@${domain}`;
+    a.textContent = `${local}@${domain}`;
+    a.className = el.className;
+    a.dataset.event = "email_click";
+    a.addEventListener("click", () => {
+      navigator.clipboard?.writeText(`${local}@${domain}`);
+    });
+    el.replaceWith(a);
+  });
+</script>

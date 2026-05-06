@@ -1,0 +1,51 @@
+---
+import { site } from "../config/site";
+import EmailLink from "./EmailLink.astro";
+import SocialIcons from "./SocialIcons.astro";
+---
+<section class="max-w-3xl mx-auto px-6 py-12">
+  <h2 class="text-2xl font-semibold mb-4 text-fg">Contact</h2>
+  <p class="text-fg">The fastest way to reach me is email.</p>
+  <p class="mt-2"><EmailLink /></p>
+  <div class="mt-5 flex items-center gap-3 text-muted">
+    {site.social.github && (
+      <a
+        href={site.social.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-event="social_click"
+        data-label="github"
+        aria-label="GitHub"
+        class="hover:text-accent transition-colors"
+      >
+        <SocialIcons name="github" />
+      </a>
+    )}
+    {site.social.linkedin && (
+      <a
+        href={site.social.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-event="social_click"
+        data-label="linkedin"
+        aria-label="LinkedIn"
+        class="hover:text-accent transition-colors"
+      >
+        <SocialIcons name="linkedin" />
+      </a>
+    )}
+    {site.social.twitter && (
+      <a
+        href={site.social.twitter}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-event="social_click"
+        data-label="twitter"
+        aria-label="Twitter"
+        class="hover:text-accent transition-colors"
+      >
+        <SocialIcons name="twitter" />
+      </a>
+    )}
+  </div>
+</section>

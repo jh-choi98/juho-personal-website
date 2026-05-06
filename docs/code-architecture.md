@@ -6,6 +6,17 @@
 - **TypeScript** everywhere.
 - **Markdown only** — no MDX. Keeps XSS surface minimal and content portable.
 
+## NPM Scripts
+
+| Script | Purpose |
+|---|---|
+| `npm run dev` | Astro dev server |
+| `npm run build` | Production build (`astro build`) |
+| `npm run preview` | Serve `dist/` for verification |
+| `npm test` | Run vitest once |
+| `npm run test:watch` | vitest watch mode |
+| `npm run audit` | `npm audit --audit-level=high` (CI gate) |
+
 ## Directory Layout
 ```
 juho-personal-website/

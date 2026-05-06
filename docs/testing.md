@@ -26,6 +26,10 @@ Do not test (❌):
 
 - **vitest** with the default Astro/Vite config. Add `vitest.config.ts` at the repo root only when `src/lib/` gets its first test.
 - Test files sit next to the module: `src/lib/parse-markdown.ts` + `src/lib/parse-markdown.test.ts`. No `__tests__/` folder.
+- **Fixture folder**: `src/lib/__fixtures__/` is the fixed location for all fixture files (markdown samples, expected outputs). Do not scatter fixtures elsewhere.
+- **`package.json` scripts** (registered when the first test lands):
+  - `"test": "vitest run"` — one-shot run, used by CI.
+  - `"test:watch": "vitest"` — watch mode for local dev.
 - Run: `npm test` (one-shot), `npm run test:watch` (watch). Wire both into `package.json` when the first test lands — not before.
 - CI: run `npm test && npm run build` on push. The build itself is half the integration test (Zod validation, link resolution, image fetch).
 

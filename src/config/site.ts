@@ -122,7 +122,7 @@ export const site: SiteConfig = {
       defaultTags: ["ai-ml", "agent-harness", "patterns"],
     },
   ],
-  siteUrl: "https://juho-personal-website.pages.dev",
+  siteUrl: "https://juhochoi.me",
   siteRepoUrl: "https://github.com/jh-choi98/juho-personal-website",
   resumePdfPath: "/resume.pdf",
   analytics: { cloudflareToken: null },

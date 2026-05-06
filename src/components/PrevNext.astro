@@ -1,0 +1,46 @@
+---
+import type { Post } from "../lib/types";
+
+interface Props {
+  post: Post;
+  posts: Post[];
+}
+
+const { post, posts } = Astro.props;
+
+const idx = posts.findIndex(
+  (p) => p.category === post.category && p.slug === post.slug
+);
+const prev = idx >= 0 && idx + 1 < posts.length ? posts[idx + 1] : null;
+const next = idx > 0 ? posts[idx - 1] : null;
+---
+{(prev || next) && (
+  <nav class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4" aria-label="Adjacent posts">
+    <div>
+      {prev && (
+        <a
+          href={`/blog/${prev.category}/${prev.slug}`}
+          class="block p-4 border border-fg/10 rounded-lg hover:border-accent transition-colors group"
+        >
+          <span class="text-xs uppercase tracking-wider text-muted">Previous</span>
+          <span class="block mt-1 text-fg group-hover:text-accent transition-colors">
+            {prev.title}
+          </span>
+        </a>
+      )}
+    </div>
+    <div>
+      {next && (
+        <a
+          href={`/blog/${next.category}/${next.slug}`}
+          class="block p-4 border border-fg/10 rounded-lg hover:border-accent transition-colors text-right group"
+        >
+          <span class="text-xs uppercase tracking-wider text-muted">Next</span>
+          <span class="block mt-1 text-fg group-hover:text-accent transition-colors">
+            {next.title}
+          </span>
+        </a>
+      )}
+    </div>
+  </nav>
+)}

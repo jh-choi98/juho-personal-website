@@ -1,0 +1,46 @@
+---
+import type { Post } from "../lib/types";
+import { site } from "../config/site";
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+
+const categoryDisplay =
+  site.categories[post.category]?.displayName ?? post.category;
+
+function fmt(d: Date): string {
+  return new Date(d).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+---
+<div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+  <a
+    href={`/blog/${post.category}`}
+    class="text-xs uppercase tracking-wider hover:text-accent transition-colors"
+  >
+    {categoryDisplay}
+  </a>
+  <span>·</span>
+  <span>{fmt(post.publishedAt)}</span>
+  {post.updatedAt && (
+    <>
+      <span>·</span>
+      <span>Updated {fmt(post.updatedAt)}</span>
+    </>
+  )}
+  <span>·</span>
+  <span>{post.readingTime} min read</span>
+</div>
+{post.tags.length > 0 && (
+  <div class="mt-2 flex flex-wrap gap-2">
+    {post.tags.map((t) => (
+      <span class="text-xs text-muted">#{t}</span>
+    ))}
+  </div>
+)}

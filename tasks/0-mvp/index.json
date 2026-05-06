@@ -50,7 +50,9 @@
     {
       "phase": 6,
       "name": "blog-routes",
-      "status": "pending"
+      "status": "completed",
+      "started_at": "2026-05-06T10:24:08+0900",
+      "completed_at": "2026-05-06T10:28:05+0900"
     },
     {
       "phase": 7,

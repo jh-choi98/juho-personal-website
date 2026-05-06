@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import CategoryChips from "../../components/CategoryChips.astro";
+import PostCard from "../../components/PostCard.astro";
+import { site } from "../../config/site";
+import type { Post } from "../../lib/types";
+
+const all = await getCollection("posts");
+const posts = all
+  .map((entry) => entry.data as unknown as Post)
+  .sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt));
+
+const title = "Writing";
+const description = "Notes from building software.";
+const canonical = `${site.siteUrl}/blog`;
+---
+<BaseLayout title={title} description={description} canonical={canonical}>
+  <Header />
+  <main class="max-w-3xl mx-auto px-6 py-12">
+    <header class="mb-8">
+      <h1 class="text-3xl font-bold tracking-tight text-fg">{title}</h1>
+      <p class="mt-2 text-muted">{description}</p>
+    </header>
+    <CategoryChips posts={posts} />
+    <div>
+      {posts.map((p) => <PostCard post={p} />)}
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

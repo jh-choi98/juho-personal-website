@@ -1,0 +1,25 @@
+---
+import { getCollection } from "astro:content";
+import PostLayout from "../../../layouts/PostLayout.astro";
+import type { Post } from "../../../lib/types";
+
+export async function getStaticPaths() {
+  const all = await getCollection("posts");
+  const posts = all.map((entry) => entry.data as unknown as Post);
+  return posts.map((post) => {
+    const sameCategoryPosts = posts
+      .filter((p) => p.category === post.category)
+      .sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt));
+    return {
+      params: { category: post.category, slug: post.slug },
+      props: { post, sameCategoryPosts },
+    };
+  });
+}
+
+const { post, sameCategoryPosts } = Astro.props as {
+  post: Post;
+  sameCategoryPosts: Post[];
+};
+---
+<PostLayout post={post} sameCategoryPosts={sameCategoryPosts} />

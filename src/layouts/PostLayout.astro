@@ -1,0 +1,64 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PostMeta from "../components/PostMeta.astro";
+import TableOfContents from "../components/TableOfContents.astro";
+import Toolbar from "../components/Toolbar.astro";
+import AuthorCard from "../components/AuthorCard.astro";
+import PrevNext from "../components/PrevNext.astro";
+import Subscribe from "../components/Subscribe.astro";
+import { site } from "../config/site";
+import type { Post } from "../lib/types";
+
+interface Props {
+  post: Post;
+  sameCategoryPosts: Post[];
+}
+
+const { post, sameCategoryPosts } = Astro.props;
+
+const categoryDisplay =
+  site.categories[post.category]?.displayName ?? post.category;
+
+const canonical = `${site.siteUrl}/blog/${post.category}/${post.slug}`;
+---
+<BaseLayout
+  title={post.title}
+  description={post.summary}
+  canonical={canonical}
+>
+  <Header />
+  <main class="max-w-3xl mx-auto px-6 py-8">
+    <nav class="text-sm text-muted" aria-label="Breadcrumb">
+      <a href="/" class="hover:text-accent transition-colors">{site.name}</a>
+      <span class="mx-1">/</span>
+      <a
+        href={`/blog/${post.category}`}
+        class="hover:text-accent transition-colors"
+      >
+        {categoryDisplay}
+      </a>
+    </nav>
+
+    <h1 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-fg">
+      {post.title}
+    </h1>
+
+    <PostMeta post={post} />
+
+    <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-8 mt-8">
+      <article
+        class="prose prose-neutral max-w-none text-fg"
+        set:html={post.html}
+      />
+      <TableOfContents headings={post.headings} />
+    </div>
+
+    <Toolbar post={post} />
+    <AuthorCard />
+    <PrevNext post={post} posts={sameCategoryPosts} />
+    <Subscribe category={post.category} />
+  </main>
+  <Footer />
+</BaseLayout>

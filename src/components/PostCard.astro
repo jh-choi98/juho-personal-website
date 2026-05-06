@@ -4,9 +4,10 @@ import { site } from "../config/site";
 
 interface Props {
   post: Post;
+  variant?: "default" | "compact";
 }
 
-const { post } = Astro.props;
+const { post, variant = "default" } = Astro.props;
 
 const categoryDisplay =
   site.categories[post.category]?.displayName ?? post.category;
@@ -16,32 +17,62 @@ const formattedDate = new Date(post.publishedAt).toLocaleDateString("en-US", {
   day: "numeric",
   year: "numeric",
 });
+
+const ogImageUrl = `/og/${post.category}/${post.slug}.png`;
+const postUrl = `/writing/${post.category}/${post.slug}`;
 ---
-<article class="py-5 border-b border-fg/10 last:border-0">
+<article
+  class="group relative rounded-2xl border border-fg/10 bg-bg p-5 sm:p-6 transition-colors hover:border-fg/20"
+  data-tags={post.tags.join(",")}
+>
   <a
-    href={`/blog/${post.category}`}
-    class="text-xs uppercase tracking-wider text-muted hover:text-accent transition-colors"
-  >
-    {categoryDisplay}
-  </a>
-  <a
-    href={`/blog/${post.category}/${post.slug}`}
-    class="block mt-1 group"
-  >
-    <h3 class="text-lg font-semibold text-fg group-hover:text-accent transition-colors">
-      {post.title}
-    </h3>
-    <p class="mt-1 text-fg line-clamp-2">{post.summary}</p>
-  </a>
-  <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
-    <span>{formattedDate}</span>
-    <span>{post.readingTime} min read</span>
-    {post.tags.length > 0 && (
-      <span class="flex flex-wrap gap-x-2">
-        {post.tags.slice(0, 3).map((t) => (
-          <span class="text-xs">#{t}</span>
-        ))}
-      </span>
-    )}
+    href={postUrl}
+    class="absolute inset-0 rounded-2xl"
+    aria-label={post.title}
+  ></a>
+  <div class="flex gap-5">
+    <div class="flex-1 min-w-0">
+      <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
+        <a
+          href={`/writing/${post.category}`}
+          class="relative z-10 inline-flex items-center px-2.5 py-1 rounded-full bg-accent/10 text-accent font-semibold uppercase tracking-wider text-[0.7rem] hover:bg-accent/15 transition-colors"
+        >
+          {categoryDisplay}
+        </a>
+        <span aria-hidden="true">·</span>
+        <span>{formattedDate}</span>
+        <span aria-hidden="true">·</span>
+        <span>{post.readingTime} min read</span>
+      </div>
+      <h3 class="mt-3 text-xl font-bold text-fg group-hover:text-accent transition-colors leading-snug">
+        <span class="inline-flex items-baseline gap-2">
+          <span>{post.title}</span>
+          <span
+            aria-hidden="true"
+            class="text-base text-accent opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0"
+          >→</span>
+        </span>
+      </h3>
+      <p class="mt-2 text-fg/70 line-clamp-2 leading-relaxed">{post.summary}</p>
+      {post.tags.length > 0 && (
+        <div class="mt-4 flex flex-wrap gap-1.5">
+          {post.tags.slice(0, 4).map((t) => (
+            <span class="text-[0.7rem] px-2 py-0.5 rounded-full bg-fg/[0.04] text-muted">
+              #{t}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+    <div class="hidden sm:block shrink-0">
+      <div class="w-32 lg:w-40 aspect-square rounded-xl overflow-hidden bg-fg/[0.04]">
+        <img
+          src={ogImageUrl}
+          alt=""
+          loading="lazy"
+          class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        />
+      </div>
+    </div>
   </div>
 </article>

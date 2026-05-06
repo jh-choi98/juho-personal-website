@@ -19,7 +19,7 @@ const next = idx > 0 ? posts[idx - 1] : null;
     <div>
       {prev && (
         <a
-          href={`/blog/${prev.category}/${prev.slug}`}
+          href={`/writing/${prev.category}/${prev.slug}`}
           class="block p-4 border border-fg/10 rounded-lg hover:border-accent transition-colors group"
         >
           <span class="text-xs uppercase tracking-wider text-muted">Previous</span>
@@ -32,7 +32,7 @@ const next = idx > 0 ? posts[idx - 1] : null;
     <div>
       {next && (
         <a
-          href={`/blog/${next.category}/${next.slug}`}
+          href={`/writing/${next.category}/${next.slug}`}
           class="block p-4 border border-fg/10 rounded-lg hover:border-accent transition-colors text-right group"
         >
           <span class="text-xs uppercase tracking-wider text-muted">Next</span>

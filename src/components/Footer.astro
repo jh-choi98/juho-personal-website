@@ -1,28 +1,44 @@
 ---
 import { site } from "../config/site";
+import SocialIcons from "./SocialIcons.astro";
 
 const currentYear = new Date().getFullYear();
 ---
-<footer class="max-w-3xl mx-auto px-6 py-8 mt-12 border-t border-fg/10 text-sm text-muted flex flex-wrap items-center gap-x-2 gap-y-1">
-  <span>© {currentYear} {site.name}</span>
-  <span>·</span>
-  <span>Built with Astro</span>
-  <span>·</span>
-  <a
-    href={site.siteRepoUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    class="hover:text-accent transition-colors"
-  >
-    Source
-  </a>
-  <span>·</span>
-  <a
-    href={site.resumePdfPath}
-    download
-    data-event="resume_download"
-    class="hover:text-accent transition-colors"
-  >
-    Resume
-  </a>
+<footer class="mt-20 border-t border-fg/10">
+  <div class="max-w-3xl mx-auto px-6 py-12 text-center">
+    <div class="flex justify-center items-center gap-2 mb-4 text-muted">
+      {site.social.github && (
+        <a href={site.social.github} target="_blank" rel="noopener noreferrer" data-event="social_click" data-label="github" aria-label="GitHub" class="p-2 rounded-full hover:text-accent hover:bg-fg/[0.04] transition-colors">
+          <SocialIcons name="github" />
+        </a>
+      )}
+      {site.social.linkedin && (
+        <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" data-event="social_click" data-label="linkedin" aria-label="LinkedIn" class="p-2 rounded-full hover:text-accent hover:bg-fg/[0.04] transition-colors">
+          <SocialIcons name="linkedin" />
+        </a>
+      )}
+      {site.social.twitter && (
+        <a href={site.social.twitter} target="_blank" rel="noopener noreferrer" data-event="social_click" data-label="twitter" aria-label="Twitter" class="p-2 rounded-full hover:text-accent hover:bg-fg/[0.04] transition-colors">
+          <SocialIcons name="twitter" />
+        </a>
+      )}
+      <a
+        href={site.resumePdfPath}
+        download
+        data-event="resume_download"
+        aria-label="Download resume"
+        class="p-2 rounded-full hover:text-accent hover:bg-fg/[0.04] transition-colors"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="text-sm text-muted">
+      © {currentYear} {site.name}
+    </div>
+  </div>
 </footer>

@@ -88,7 +88,7 @@ export function rewriteInternalLink(
   if (!/\.md$/i.test(base)) return href;
 
   const slug = base.replace(/\.md$/i, "");
-  return `/blog/${ctx.sourceCategory}/${slug}${anchor}`;
+  return `/writing/${ctx.sourceCategory}/${slug}${anchor}`;
 }
 
 export function rewriteImage(

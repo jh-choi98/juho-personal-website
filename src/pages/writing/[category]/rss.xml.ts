@@ -21,14 +21,14 @@ export async function GET(context: APIContext) {
     .sort((a, b) => +new Date(b.publishedAt) - +new Date(a.publishedAt));
 
   return rss({
-    title: `${site.name} — ${meta.displayName}`,
+    title: `${site.name} | ${meta.displayName}`,
     description: meta.description,
     site: context.site!,
     items: posts.map((p) => ({
       title: p.title,
       pubDate: new Date(p.publishedAt),
       description: p.summary,
-      link: `/blog/${p.category}/${p.slug}`,
+      link: `/writing/${p.category}/${p.slug}`,
       content: p.html,
       categories: p.tags,
     })),

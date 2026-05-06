@@ -93,5 +93,78 @@ const cfToken = site.analytics.cloudflareToken;
   </head>
   <body>
     <slot />
+
+    <script is:inline>
+      // Reveal-on-scroll + active nav indicator (scroll-position based).
+      (function () {
+        const sections = Array.from(document.querySelectorAll("section[id]"));
+        if (!sections.length) return;
+
+        // Reveal-on-scroll
+        sections.forEach((s) => s.classList.add("reveal"));
+        const revealIo = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-visible");
+                revealIo.unobserve(e.target);
+              }
+            }
+          },
+          { threshold: 0.08 }
+        );
+        sections.forEach((s) => revealIo.observe(s));
+
+        // Active nav indicator
+        const navLinks = Array.from(
+          document.querySelectorAll("nav a[data-nav-anchor]")
+        );
+        if (!navLinks.length) return;
+
+        function setActive(id) {
+          navLinks.forEach((l) => {
+            const anchor = l.getAttribute("data-nav-anchor");
+            // Preserve SSR-set active for route-based nav (Writing on /writing).
+            if (anchor === "writing") return;
+            l.classList.toggle("nav-active", anchor === id);
+          });
+        }
+
+        function updateActive() {
+          const triggerY = window.innerHeight * 0.3;
+          let active = null;
+          for (const s of sections) {
+            const rect = s.getBoundingClientRect();
+            if (rect.top <= triggerY) {
+              active = s;
+            } else {
+              break;
+            }
+          }
+          if (!active) {
+            setActive(null);
+            return;
+          }
+          setActive(active.id);
+        }
+
+        let ticking = false;
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (!ticking) {
+              requestAnimationFrame(() => {
+                updateActive();
+                ticking = false;
+              });
+              ticking = true;
+            }
+          },
+          { passive: true }
+        );
+        window.addEventListener("resize", updateActive, { passive: true });
+        updateActive();
+      })();
+    </script>
   </body>
 </html>

@@ -7,20 +7,20 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const canonical = `${site.siteUrl}/blog/${post.category}/${post.slug}`;
-const twitterHref = `https://twitter.com/intent/tweet?url=${encodeURIComponent(canonical)}&text=${encodeURIComponent(post.title)}`;
+const canonical = `${site.siteUrl}/writing/${post.category}/${post.slug}`;
+const xHref = `https://x.com/intent/tweet?url=${encodeURIComponent(canonical)}&text=${encodeURIComponent(post.title)}`;
 const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical)}`;
 ---
 <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
   <a
-    href={twitterHref}
+    href={xHref}
     target="_blank"
     rel="noopener noreferrer"
     data-event="external_post_click"
-    data-label="share-twitter"
+    data-label="share-x"
     class="text-muted hover:text-accent transition-colors"
   >
-    Share on Twitter
+    Share on X
   </a>
   <a
     href={linkedinHref}
@@ -31,15 +31,5 @@ const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${enco
     class="text-muted hover:text-accent transition-colors"
   >
     Share on LinkedIn
-  </a>
-  <a
-    href={post.editUrl}
-    target="_blank"
-    rel="noopener noreferrer"
-    data-event="external_post_click"
-    data-label="edit-github"
-    class="text-muted hover:text-accent transition-colors"
-  >
-    Edit on GitHub
   </a>
 </div>

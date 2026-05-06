@@ -7,7 +7,6 @@ import TableOfContents from "../components/TableOfContents.astro";
 import Toolbar from "../components/Toolbar.astro";
 import AuthorCard from "../components/AuthorCard.astro";
 import PrevNext from "../components/PrevNext.astro";
-import Subscribe from "../components/Subscribe.astro";
 import { site } from "../config/site";
 import type { Post } from "../lib/types";
 
@@ -21,7 +20,7 @@ const { post, sameCategoryPosts } = Astro.props;
 const categoryDisplay =
   site.categories[post.category]?.displayName ?? post.category;
 
-const canonical = `${site.siteUrl}/blog/${post.category}/${post.slug}`;
+const canonical = `${site.siteUrl}/writing/${post.category}/${post.slug}`;
 const ogImage = `${site.siteUrl}/og/${post.category}/${post.slug}.png`;
 
 const structuredData = {
@@ -45,36 +44,39 @@ const structuredData = {
   structuredData={structuredData}
 >
   <Header />
-  <main class="max-w-3xl mx-auto px-6 py-8">
-    <nav class="text-sm text-muted" aria-label="Breadcrumb">
-      <a href="/" class="hover:text-accent transition-colors">{site.name}</a>
-      <span class="mx-1">/</span>
-      <a
-        href={`/blog/${post.category}`}
-        class="hover:text-accent transition-colors"
-      >
-        {categoryDisplay}
-      </a>
-    </nav>
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,768px)_minmax(0,1fr)] lg:gap-8 lg:items-start">
+      <div class="hidden lg:block" aria-hidden="true"></div>
 
-    <h1 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-fg">
-      {post.title}
-    </h1>
+      <div>
+        <nav class="text-sm text-muted" aria-label="Breadcrumb">
+          <a href="/writing" class="hover:text-accent transition-colors">Writing</a>
+          <span class="mx-1">/</span>
+          <a
+            href={`/writing/${post.category}`}
+            class="hover:text-accent transition-colors"
+          >
+            {categoryDisplay}
+          </a>
+        </nav>
 
-    <PostMeta post={post} />
+        <h1 class="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-fg">
+          {post.title}
+        </h1>
 
-    <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-8 mt-8">
-      <article
-        class="prose prose-neutral max-w-none text-fg"
-        set:html={post.html}
-      />
+        <PostMeta post={post} />
+
+        <article class="post-body mt-8" set:html={post.html} />
+      </div>
+
       <TableOfContents headings={post.headings} />
     </div>
 
-    <Toolbar post={post} />
-    <AuthorCard />
-    <PrevNext post={post} posts={sameCategoryPosts} />
-    <Subscribe category={post.category} />
+    <div class="max-w-3xl mx-auto mt-12">
+      <Toolbar post={post} />
+      <AuthorCard />
+      <PrevNext post={post} posts={sameCategoryPosts} />
+    </div>
   </main>
   <Footer />
 </BaseLayout>

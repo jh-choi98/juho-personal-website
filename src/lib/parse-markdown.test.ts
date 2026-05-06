@@ -114,15 +114,15 @@ describe("extractFirstParagraph", () => {
 describe("rewriteInternalLink", () => {
   const ctx = { sourceCategory: "engineering" };
 
-  it("rewrites a flat *.md to /blog/{cat}/{slug}", () => {
+  it("rewrites a flat *.md to /writing/{cat}/{slug}", () => {
     expect(rewriteInternalLink("other-pattern.md", ctx)).toBe(
-      "/blog/engineering/other-pattern"
+      "/writing/engineering/other-pattern"
     );
   });
 
   it("preserves anchor on rewrite", () => {
     expect(rewriteInternalLink("other.md#sec", ctx)).toBe(
-      "/blog/engineering/other#sec"
+      "/writing/engineering/other#sec"
     );
   });
 

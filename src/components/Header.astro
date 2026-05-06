@@ -1,19 +1,66 @@
 ---
 import { site } from "../config/site";
+
+const pathname = Astro.url.pathname;
+const isWriting = pathname.startsWith("/writing");
+
+const navItems = [
+  { label: "Experience", href: "/#experience", anchor: "experience" },
+  { label: "Education", href: "/#education", anchor: "education" },
+  { label: "Projects", href: "/#projects", anchor: "projects" },
+  { label: "Writing", href: "/writing", anchor: "writing" },
+];
 ---
-<header class="max-w-3xl mx-auto px-6 py-6 flex items-center justify-between">
-  <a
-    href="/"
-    class="text-fg font-semibold text-lg hover:text-accent transition-colors"
-  >
-    {site.name}
-  </a>
-  <nav>
+<header class="sticky top-0 z-40 backdrop-blur-md bg-bg/80 border-b border-fg/10">
+  <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
     <a
-      href="/blog"
-      class="text-fg hover:text-accent transition-colors"
+      href="/"
+      class="font-bold text-base text-fg hover:text-accent transition-colors"
     >
-      Blog
+      {site.name}
     </a>
-  </nav>
+    <nav aria-label="Primary">
+      <ul class="flex items-center gap-0.5 sm:gap-1">
+        {navItems.map((item) => {
+          const initialActive = item.anchor === "writing" && isWriting;
+          return (
+            <li>
+              <a
+                href={item.href}
+                data-nav-anchor={item.anchor}
+                class:list={[
+                  "nav-link relative inline-block px-2 sm:px-3 py-1.5 text-sm transition-colors rounded-md hover:text-fg",
+                  initialActive ? "nav-active" : "text-muted",
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
 </header>
+
+<style>
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 0;
+    height: 2px;
+    background: var(--color-accent);
+    border-radius: 2px;
+    transition: width 0.2s ease, left 0.2s ease;
+  }
+  :global(.nav-link.nav-active) {
+    color: var(--color-fg) !important;
+    font-weight: 600;
+  }
+  :global(.nav-link.nav-active)::after {
+    left: 25%;
+    width: 50%;
+  }
+</style>

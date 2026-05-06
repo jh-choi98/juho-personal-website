@@ -1,51 +1,140 @@
 ---
 import { site } from "../config/site";
-import EmailLink from "./EmailLink.astro";
 import SocialIcons from "./SocialIcons.astro";
+
+const [emailLocal, emailDomain] = site.email.split("@");
+const obfuscated = `${emailLocal} [at] ${emailDomain.replace(/\./g, " [dot] ")}`;
 ---
-<section class="max-w-3xl mx-auto px-6 py-12">
-  <h2 class="text-2xl font-semibold mb-4 text-fg">Contact</h2>
-  <p class="text-fg">The fastest way to reach me is email.</p>
-  <p class="mt-2"><EmailLink /></p>
-  <div class="mt-5 flex items-center gap-3 text-muted">
-    {site.social.github && (
-      <a
-        href={site.social.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-event="social_click"
-        data-label="github"
-        aria-label="GitHub"
-        class="hover:text-accent transition-colors"
+<section id="contact" class="max-w-3xl mx-auto px-6 py-12 sm:py-16">
+  <div class="relative overflow-hidden rounded-3xl border border-fg/10 bg-fg/[0.02] p-8 sm:p-12">
+    <!-- gradient mesh accent (top-right) -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 -z-0"
+      style="background-image: radial-gradient(60% 80% at 95% 0%, rgba(49,130,246,0.10), transparent 65%), radial-gradient(40% 60% at 0% 100%, rgba(49,130,246,0.05), transparent 70%);"
+    ></div>
+
+    <div class="relative">
+      <h2 class="text-xs font-semibold text-accent uppercase tracking-wider">Contact</h2>
+      <p class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-fg">
+        Let's talk.
+      </p>
+      <p class="mt-3 text-base sm:text-lg text-fg/70 leading-relaxed max-w-lg">
+        Always open to a good conversation, whether about opportunities, ideas, or just to say hi.
+      </p>
+
+      <!-- Email CTA card -->
+      <button
+        type="button"
+        data-email-cta
+        data-email-local={emailLocal}
+        data-email-domain={emailDomain}
+        data-event="email_click"
+        class="group mt-7 flex items-center gap-4 w-full sm:max-w-md text-left px-5 py-4 rounded-2xl bg-bg border border-fg/10 hover:border-fg/25 hover:shadow-sm transition-all"
       >
-        <SocialIcons name="github" />
-      </a>
-    )}
-    {site.social.linkedin && (
-      <a
-        href={site.social.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-event="social_click"
-        data-label="linkedin"
-        aria-label="LinkedIn"
-        class="hover:text-accent transition-colors"
-      >
-        <SocialIcons name="linkedin" />
-      </a>
-    )}
-    {site.social.twitter && (
-      <a
-        href={site.social.twitter}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-event="social_click"
-        data-label="twitter"
-        aria-label="Twitter"
-        class="hover:text-accent transition-colors"
-      >
-        <SocialIcons name="twitter" />
-      </a>
-    )}
+        <span class="flex-shrink-0 w-11 h-11 rounded-xl bg-accent/10 text-accent flex items-center justify-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </span>
+        <span class="flex-1 min-w-0">
+          <span
+            data-email-display
+            class="block font-semibold text-fg group-hover:text-accent transition-colors truncate"
+          >
+            {obfuscated}
+          </span>
+          <span data-email-hint class="block text-xs text-muted mt-0.5">
+            Click to email
+          </span>
+        </span>
+        <span
+          aria-hidden="true"
+          class="flex-shrink-0 text-fg/30 group-hover:text-accent transition-all group-hover:translate-x-0.5"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </span>
+      </button>
+
+      <!-- Social secondary -->
+      <div class="mt-7 flex items-center gap-2 text-sm text-muted">
+        <span>Also on</span>
+        <div class="flex items-center gap-1">
+          {site.social.github && (
+            <a
+              href={site.social.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-event="social_click"
+              data-label="github"
+              aria-label="GitHub"
+              class="p-2 rounded-full hover:text-accent hover:bg-fg/[0.04] transition-colors"
+            >
+              <SocialIcons name="github" />
+            </a>
+          )}
+          {site.social.linkedin && (
+            <a
+              href={site.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-event="social_click"
+              data-label="linkedin"
+              aria-label="LinkedIn"
+              class="p-2 rounded-full hover:text-accent hover:bg-fg/[0.04] transition-colors"
+            >
+              <SocialIcons name="linkedin" />
+            </a>
+          )}
+          {site.social.twitter && (
+            <a
+              href={site.social.twitter}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-event="social_click"
+              data-label="twitter"
+              aria-label="Twitter"
+              class="p-2 rounded-full hover:text-accent hover:bg-fg/[0.04] transition-colors"
+            >
+              <SocialIcons name="twitter" />
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <script is:inline>
+      (function () {
+        const ctas = document.querySelectorAll("[data-email-cta]");
+        ctas.forEach((cta) => {
+          const local = cta.getAttribute("data-email-local");
+          const domain = cta.getAttribute("data-email-domain");
+          if (!local || !domain) return;
+          const email = local + "@" + domain;
+          const display = cta.querySelector("[data-email-display]");
+          const hint = cta.querySelector("[data-email-hint]");
+          if (display) display.textContent = email;
+          cta.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(email);
+              if (hint) {
+                const original = hint.textContent;
+                hint.textContent = "Copied. Opening email…";
+                setTimeout(() => {
+                  hint.textContent = original;
+                }, 2400);
+              }
+            } catch (_) {
+              // ignore clipboard failure
+            }
+            window.location.href = "mailto:" + email;
+          });
+        });
+      })();
+    </script>
   </div>
 </section>

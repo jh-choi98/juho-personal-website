@@ -10,17 +10,38 @@ const recent = all
   .slice(0, 3);
 ---
 {recent.length > 0 && (
-  <section class="max-w-3xl mx-auto px-6 py-12">
-    <h2 class="text-2xl font-semibold mb-4 text-fg">Recent Writing</h2>
-    <div>
+  <section id="writing" class="max-w-3xl mx-auto px-6 py-12 sm:py-16">
+    <div class="flex items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-xs font-semibold text-accent uppercase tracking-wider">Writing</h2>
+        <p class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-fg">
+          Recent posts.
+        </p>
+      </div>
+      <a
+        href="/writing"
+        class="group hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-accent whitespace-nowrap"
+      >
+        All posts
+        <span
+          aria-hidden="true"
+          class="inline-block transition-transform group-hover:translate-x-0.5"
+        >→</span>
+      </a>
+    </div>
+    <div class="space-y-3">
       {recent.map((post) => <PostCard post={post} />)}
     </div>
-    <div class="mt-6">
+    <div class="mt-5 sm:hidden">
       <a
-        href="/blog"
-        class="text-accent hover:underline"
+        href="/writing"
+        class="group inline-flex items-center gap-1 text-sm font-semibold text-accent"
       >
-        All posts →
+        All posts
+        <span
+          aria-hidden="true"
+          class="inline-block transition-transform group-hover:translate-x-0.5"
+        >→</span>
       </a>
     </div>
   </section>

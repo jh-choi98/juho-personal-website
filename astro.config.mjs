@@ -10,9 +10,25 @@ import { site as siteConfig } from './src/config/site.ts';
 
 export default defineConfig({
   site: siteConfig.siteUrl,
+  output: 'static',
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
+    // Prebundle the markdown pipeline deps used by the content loader.
+    // Without this, vite's dep-scan races on first dev startup after install.
+    optimizeDeps: {
+      include: [
+        'unified',
+        'remark-parse',
+        'remark-rehype',
+        'remark-gfm',
+        'rehype-slug',
+        'rehype-autolink-headings',
+        'rehype-external-links',
+        'rehype-sanitize',
+        'rehype-stringify',
+      ],
+    },
   },
   markdown: {
     shikiConfig: {

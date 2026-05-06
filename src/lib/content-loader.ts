@@ -3,6 +3,15 @@ import path from "path";
 import os from "os";
 import crypto from "crypto";
 import { simpleGit } from "simple-git";
+import { unified } from "unified";
+import remarkParse from "remark-parse";
+import remarkGfm from "remark-gfm";
+import remarkRehype from "remark-rehype";
+import rehypeSlug from "rehype-slug";
+import rehypeAutolinkHeadings from "rehype-autolink-headings";
+import rehypeExternalLinks from "rehype-external-links";
+import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
+import rehypeStringify from "rehype-stringify";
 import type { ExternalRepo, Heading, Post } from "./types";
 import {
   parseFrontmatter,
@@ -13,6 +22,37 @@ import {
   extractFirstParagraph,
 } from "./parse-markdown";
 import { extractGitDates } from "./git-meta";
+
+// --- Markdown → HTML pipeline ---------------------------------------------
+// ADR-019: raw HTML disabled, link scheme allowlist [http, https, mailto, tel].
+const sanitizeSchema = {
+  ...defaultSchema,
+  // Don't prefix heading ids. Autolink hrefs use raw slugs, so prefixing
+  // would break in-page anchor scroll (ToC clicks).
+  clobberPrefix: "",
+  protocols: {
+    ...(defaultSchema.protocols ?? {}),
+    href: ["http", "https", "mailto", "tel"],
+  },
+};
+
+const markdownProcessor = unified()
+  .use(remarkParse)
+  .use(remarkGfm)
+  .use(remarkRehype, { allowDangerousHtml: false })
+  .use(rehypeSlug)
+  .use(rehypeAutolinkHeadings, { behavior: "wrap" })
+  .use(rehypeExternalLinks, {
+    target: "_blank",
+    rel: ["noopener", "noreferrer"],
+  })
+  .use(rehypeSanitize, sanitizeSchema)
+  .use(rehypeStringify);
+
+export async function markdownToHtml(body: string): Promise<string> {
+  const file = await markdownProcessor.process(body);
+  return String(file);
+}
 
 export type NormalizeInput = {
   path: string;
@@ -215,6 +255,7 @@ export async function loadLocalPosts(
       const relUrl = [rootDir, category, file].join("/").replace(/\\/g, "/");
       post.editUrl = `${siteRepoUrl}/edit/main/${relUrl}`;
       post.headings = extractH2Headings(body);
+      post.html = await markdownToHtml(post.body);
       posts.push(post);
     }
   }
@@ -318,6 +359,7 @@ export async function loadRemotePosts(repo: ExternalRepo): Promise<Post[]> {
       );
       post.editUrl = `${repo.url}/edit/main/${relPathPosix}`;
       post.headings = extractH2Headings(body);
+      post.html = await markdownToHtml(post.body);
       posts.push(post);
     }
 

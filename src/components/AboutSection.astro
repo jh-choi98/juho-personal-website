@@ -1,0 +1,23 @@
+---
+import { site } from "../config/site";
+---
+{(site.about || site.aboutManifesto) && (
+  <section id="about" class="max-w-3xl mx-auto px-6 py-14 sm:py-20">
+    {site.aboutManifesto && (
+      <blockquote class="relative">
+        <span
+          aria-hidden="true"
+          class="absolute -top-4 -left-2 text-7xl font-black leading-none text-accent/15 select-none"
+        >“</span>
+        <p class="relative text-2xl sm:text-3xl font-semibold tracking-tight text-fg leading-snug">
+          {site.aboutManifesto}
+        </p>
+      </blockquote>
+    )}
+    {site.about && (
+      <p class="mt-6 text-base sm:text-lg text-fg/75 leading-relaxed">
+        {site.about}
+      </p>
+    )}
+  </section>
+)}

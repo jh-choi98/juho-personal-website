@@ -71,10 +71,16 @@ export type SiteConfig = {
 
   tagline: string;
   taglineSecondary: string | null;
+  taglineHighlight: string | null;
+
+  about: string | null;
+  aboutManifesto: string | null;
+  currentlyDoing: string | null;
 
   experience: Experience[];
   education: Education[];
   projects: Project[];
+  skills: Record<string, string[]> | null;
 
   categories: Record<string, CategoryMeta>;
   externalRepos: ExternalRepo[];

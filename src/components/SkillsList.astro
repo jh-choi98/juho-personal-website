@@ -1,0 +1,39 @@
+---
+import { site } from "../config/site";
+
+const skills = site.skills;
+const categories = skills ? Object.entries(skills) : [];
+---
+{skills && categories.length > 0 && (
+  <section id="skills" class="bg-fg/[0.02] border-y border-fg/10">
+    <div class="max-w-3xl mx-auto px-6 py-12 sm:py-16">
+      <div class="mb-10">
+        <h2 class="text-xs font-semibold text-accent uppercase tracking-wider">Skills</h2>
+        <p class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-fg">
+          Tools I reach for.
+        </p>
+      </div>
+
+      <div class="space-y-7">
+        {categories.map(([category, items], idx) => (
+          <div class="grid sm:grid-cols-[120px_1fr] gap-2 sm:gap-6">
+            <h3 class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-fg/70">
+              <span
+                class="inline-block w-4 h-px bg-accent"
+                aria-hidden="true"
+              ></span>
+              {category}
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              {items.map((item) => (
+                <span class="inline-flex items-center px-3 py-1.5 rounded-full bg-bg border border-fg/15 text-sm text-fg/85 hover:border-accent hover:text-accent transition-colors">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

@@ -6,9 +6,10 @@ import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypeExternalLinks from 'rehype-external-links';
 import rehypeSanitize from 'rehype-sanitize';
+import { site as siteConfig } from './src/config/site.ts';
 
 export default defineConfig({
-  site: 'https://juho-personal-website.pages.dev',
+  site: siteConfig.siteUrl,
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

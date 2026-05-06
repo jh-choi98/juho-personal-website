@@ -22,12 +22,15 @@
     {
       "phase": 2,
       "name": "site-config",
-      "status": "pending"
+      "status": "completed",
+      "started_at": "2026-05-06T10:03:00+0900",
+      "completed_at": "2026-05-06T10:05:08+0900"
     },
     {
       "phase": 3,
       "name": "lib",
-      "status": "pending"
+      "status": "pending",
+      "started_at": "2026-05-06T10:05:08+0900"
     },
     {
       "phase": 4,

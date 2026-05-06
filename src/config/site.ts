@@ -10,13 +10,13 @@ export const site: SiteConfig = {
     linkedin: "https://www.linkedin.com/in/cjuho/",
     twitter: null,
   },
-  tagline: "I build the systems that make AI agents reliable in production.",
+  tagline: "I build the systems that make AI agents predictable in production.",
   taglineSecondary: null,
-  taglineHighlight: "reliable",
+  taglineHighlight: "predictable",
   about:
-    "5th-year CS + BBA student at the University of Waterloo. Across five SWE internships I've shipped payment infra, AI agents, geospatial pipelines, and dbt automations. I'm drawn to the space where systems meet people, where retries don't lose money and agents don't break in production. Mostly I like shipping things people actually use.",
+    "5th-year CS + BBA at Waterloo, five engineering roles deep. I've shipped payment infrastructure at Clearco, an AI market-research agent at QuadReal, and data pipelines at Eclipse Automation. On my own time, I wrote a disk-based database engine in Go from scratch. The thread: systems where retries don't lose money and agents don't drift in production. Mostly, I like shipping things people use.",
   aboutManifesto:
-    "Most engineering happens in the messy middle, where retries lose money and agents drift off-script. That's where I want to live.",
+    "Most engineering happens in the messy middle: retries that lose money, agents that drift off-script, migrations that touch real users. That's where I build.",
   currentlyDoing: "Researching IoT systems at UW · documenting harness patterns",
   experience: [
     {

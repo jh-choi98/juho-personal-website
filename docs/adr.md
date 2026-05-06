@@ -150,3 +150,45 @@ Each ADR captures a single decision: the forces in play, the choice made, and th
 **Context**: Plain-text mailto exposes the address to scraping bots; a contact form requires server-side handling and DB.
 **Decision**: Email is rendered to the DOM by a small JS island from segmented strings.
 **Consequences**: Bots without JS execution miss it. Real users with JS off see the obfuscated form (still readable). Acceptable trade.
+
+## ADR-025 — Rename `/blog` → `/writing`
+**Status**: Accepted.
+**Context**: Nav label, page header, and URL path were inconsistent ("Blog" label vs "Writing" heading vs `/blog` URL). Personal site tone favors "Writing" over "Blog".
+**Decision**: Rename `src/pages/blog/` to `src/pages/writing/`. Update all link references (12 files), `parse-markdown.ts` internal-link rewrite rule (`/blog/{cat}/{slug}` → `/writing/{cat}/{slug}`), and tests. Header `data-nav-anchor` value `"blog"` → `"writing"`; BaseLayout client script preserves SSR-set active for that anchor accordingly.
+**Consequences**: All in-content `*.md` links now resolve to `/writing/...`. Breaks any external backlinks to `/blog/*` (none yet — new site). Future renames must touch the same surface area.
+
+## ADR-026 — Custom Markdown→HTML pipeline with `clobberPrefix: ""`
+**Status**: Accepted.
+**Context**: The custom Astro content loader does not go through Astro's default markdown processing. `Post.html` was initially left empty, leaving rendered post bodies blank. Additionally, `rehype-sanitize`'s default schema prepends `user-content-` to heading `id`s while autolinks emit raw slug hrefs — the mismatch silently breaks ToC anchor scroll.
+**Decision**: Add `markdownToHtml(body)` in `content-loader.ts` using a unified pipeline:
+`remark-parse → remark-gfm → remark-rehype(allowDangerousHtml: false) → rehype-slug → rehype-autolink-headings({behavior: "wrap"}) → rehype-external-links → rehype-sanitize(schema) → rehype-stringify`.
+The sanitize schema sets `clobberPrefix: ""` and restricts `href` protocols to `[http, https, mailto, tel]` (preserves ADR-019).
+**Consequences**: Heading `id`s match autolink hrefs (ToC anchor clicks work). Raw HTML still disabled. Any change to the sanitize schema must keep `clobberPrefix: ""` or ToC will silently break again.
+
+## ADR-027 — Cloudflare Pages: Framework preset = None
+**Status**: Accepted.
+**Context**: Selecting "Astro" as the framework preset on Cloudflare Pages assumes a project using `@astrojs/cloudflare` (SSR adapter). Our site is fully static. The preset caused `wrangler` during deploy to attempt bundling `dist/` binaries as a worker, failing with `rollup parse error: Unexpected character '\u{7f}'`.
+**Decision**: Set Framework preset to **None**. Build command `npm run build`, output `dist`. Also pin `output: 'static'` in `astro.config.mjs` and `Node 22` via `.nvmrc`. Pre-bundle ESM-only deps (`unified`, `remark-*`, `rehype-*`) via `vite.optimizeDeps.include` to avoid dev dep-scan races.
+**Consequences**: Static deploy works. Framework dropdown intentionally left empty. Any future migration to SSR will require re-evaluating preset + adapter.
+
+## ADR-028 — Stretched-link pattern for whole-card click targets
+**Status**: Accepted.
+**Context**: Card components (PostCard, ProjectList) need full-card clickability with secondary inner links (e.g., category chip linking to a different page). Naive overlay (`<a class="absolute inset-0 z-0">` + inner `<div class="relative z-10">`) caused the inner div to swallow click events because the div became a positioned stacking context above the overlay.
+**Decision**: Stretched-link pattern:
+- Outer `<a class="absolute inset-0">` with **no `z-index`**.
+- Inner `<div>` is **non-positioned** (no `relative`, no `z`).
+- Inner clickables (chips, secondary links) use `relative z-10` to float above the overlay.
+CSS painting order then handles the rest (positioned > static > inner-positioned).
+**Consequences**: Whole-card click works; inner links keep their own targets. Pattern must be preserved when copying these components — a stray `relative` on the wrapper div breaks the click.
+
+## ADR-029 — Strip `#hash` from URL on same-page anchor navigation
+**Status**: Accepted.
+**Context**: Nav links use `/#experience`, `/#education`, etc. Default anchor navigation pollutes the URL with `#fragment`. Owner explicitly prefers a clean URL on every page.
+**Decision**: A `BaseLayout` client script intercepts clicks on same-path hash links: `preventDefault` + `scrollIntoView({behavior: "smooth"})` + `history.replaceState(null, "", pathname + search)`. On page load, if `location.hash` matches an element id, scroll then strip the hash. Cmd/Ctrl/middle-click are NOT intercepted (new-tab behavior preserved).
+**Consequences**: Clean URLs on all in-page navigation, including ToC clicks on post pages. Trade-off: users cannot bookmark a deep-linked heading via the URL bar — accepted by owner.
+
+## ADR-030 — Em-dash (`—`) banned from UI copy
+**Status**: Accepted.
+**Context**: Owner stylistic preference. Em-dashes felt over-stylized in our voice. Applies to user-visible copy and code comments alike for consistency (linter scans grep for the character).
+**Decision**: Replace existing `—` with comma, semicolon, period, or `|` (RSS title separator) where it produces natural English. New UI copy and content authored in this repo must avoid `—`. Markdown content in external repos (e.g., `harness-patterns`) is owner-authored and not policed by this rule.
+**Consequences**: Slightly more deliberate sentence construction. LLM agents generating new copy must respect this; otherwise reviews will catch and rewrite.

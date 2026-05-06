@@ -77,11 +77,20 @@ type SiteConfig = {
   // Hero
   tagline: string               // primary line
   taglineSecondary: string | null
+  taglineHighlight: string | null   // single word inside `tagline` to colorize with --color-accent
 
-  // About-page data (kept in config, not in markdown — it isn't a post)
+  // About section (rendered between Hero and Experience)
+  about: string | null              // supporting paragraph
+  aboutManifesto: string | null     // signature one-liner, rendered as a large blockquote
+
+  // Reserved field; not rendered in V1 (kept in case Hero "Currently …" pill returns)
+  currentlyDoing: string | null
+
+  // About-page data (kept in config, not in markdown; it isn't post-shaped)
   experience: Experience[]      // no count cap
   education: Education[]        // no count cap
   projects: Project[]           // no count cap
+  skills: Record<string, string[]> | null   // category → tools list, e.g. { Languages: [...], Backend: [...] }
 
   // Content sources & categories
   categories: Record<string, CategoryMeta>

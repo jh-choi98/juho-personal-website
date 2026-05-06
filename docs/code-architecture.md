@@ -58,14 +58,16 @@ npm run build → astro build
   │   ├─ DELETE .git/ after extraction      (security: kill any hooks)
   │   └─ feed entries into content collection
   ├─ Zod validation (build fails on missing title)
-  ├─ render markdown → HTML
-  │   ├─ Shiki (github-light)
-  │   ├─ remark-gfm
-  │   ├─ rehype-slug + rehype-autolink-headings
-  │   ├─ rehype-external-links (target=_blank rel=noopener noreferrer)
-  │   ├─ rehype-sanitize (link scheme allowlist: http, https, mailto, tel)
-  │   ├─ rewrite internal markdown links to site routes
-  │   └─ rewrite & fetch images; refuse SVG
+  ├─ rewrite internal markdown links to site routes (parse-markdown.ts)
+  ├─ rewrite & fetch images; refuse SVG (parse-markdown.ts)
+  ├─ render markdown → HTML via unified (lib/content-loader.ts: markdownToHtml)
+  │   remark-parse → remark-gfm → remark-rehype (allowDangerousHtml: false)
+  │   → rehype-slug → rehype-autolink-headings (behavior: "wrap")
+  │   → rehype-external-links (target=_blank, rel=noopener noreferrer)
+  │   → rehype-sanitize (clobberPrefix: "", href schemes: [http, https, mailto, tel])
+  │   → rehype-stringify
+  │   (Shiki via Astro's markdown config currently unused on this path; revisit when
+  │    syntax highlighting is reintroduced. ADR-026 documents the rationale.)
   ├─ generate OG images (satori + resvg) per post + landing
   ├─ generate sitemap.xml + robots.txt
   └─ generate /rss.xml + /blog/[cat]/rss.xml (full-content feeds)

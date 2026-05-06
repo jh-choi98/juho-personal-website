@@ -36,7 +36,9 @@
     {
       "phase": 4,
       "name": "content-collection",
-      "status": "pending"
+      "status": "completed",
+      "started_at": "2026-05-06T10:11:33+0900",
+      "completed_at": "2026-05-06T10:18:08+0900"
     },
     {
       "phase": 5,

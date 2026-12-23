@@ -102,4 +102,4 @@ The team has spent **$10.20**. If I promise them a hard $10 limit, I need a bett
 
 *Engineering Design & Development · Relay, Part 1*
 
-Next up in **Designing the System Architecture**, I’ll walk through how two Relay servers can share a budget without both reserving the last dollar.
+In [Part 2, **How two servers share the last dollar**](/writing/engineering/02-designing-the-system-architecture/), I’ll send the summary and the headline to different servers at the same time.

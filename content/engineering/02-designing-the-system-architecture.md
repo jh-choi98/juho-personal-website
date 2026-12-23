@@ -1,6 +1,6 @@
 ---
 date: "2026-12-23T18:02:17-05:00"
-updated: "2026-12-23T18:02:17-05:00"
+updated: "2026-12-23T18:33:38-05:00"
 description: "I’m designing Relay so two servers can share an LLM budget without reserving the same dollar twice. Which request goes first can change what the team gets for its money."
 tags: [relay, backend, distributed-systems, postgresql]
 ---
@@ -114,4 +114,4 @@ If that’s common, I’d reconsider the 90-token limit. The app could ask, “T
 
 Previously in [Part 1](/writing/engineering/01-introducing-relay/), I looked at what a timeout tells us about the bill.
 
-Next up in **Making Design Decisions Under Uncertainty**, I’ll look at two requests that both get HTTP 429. When is it safe to try a second provider?
+In [Part 3, **Can I switch LLM providers after a 429?**](/writing/engineering/03-making-design-decisions-under-uncertainty/), I’ll look at two requests that get the same error and explain why I’d send only one to a backup provider.

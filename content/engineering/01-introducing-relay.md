@@ -1,4 +1,6 @@
 ---
+date: "2026-12-23T17:32:37-05:00"
+updated: "2026-12-23T18:02:17-05:00"
 description: "Relay is an LLM gateway I’m designing to enforce team budgets. Here’s why I’d keep a dollar on hold when a reply goes missing."
 tags: [relay, backend, distributed-systems, llm]
 ---

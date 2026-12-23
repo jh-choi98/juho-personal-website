@@ -1,4 +1,6 @@
 ---
+date: "2026-12-23T18:02:17-05:00"
+updated: "2026-12-23T18:02:17-05:00"
 description: "I’m designing Relay so two servers can share an LLM budget without reserving the same dollar twice. Which request goes first can change what the team gets for its money."
 tags: [relay, backend, distributed-systems, postgresql]
 ---
